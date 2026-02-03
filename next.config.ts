@@ -1,7 +1,20 @@
-import type { NextConfig } from "next";
+const NextFederationPlugin = require("@module-federation/nextjs-mf");
 
-const nextConfig: NextConfig = {
-  /* config options here */
+module.exports = {
+  webpack(config: any) {
+    config.plugins.push(
+      new NextFederationPlugin({
+        name: "shell",
+        remotes: {
+          auth: "auth@http://localhost:3001/remoteEntry.js",
+          dashboard: "dashboard@http://localhost:3002/remoteEntry.js",
+        },
+        shared: {
+          react: { singleton: true },
+          "react-dom": { singleton: true },
+        },
+      }),
+    );
+    return config;
+  },
 };
-
-export default nextConfig;
